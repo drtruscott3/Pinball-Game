@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>76ers Pinball Arcade</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="page-shell">
+    <header class="hero">
+      <div>
+        <img src="https://upload.wikimedia.org/wikipedia/en/6/63/Philadelphia_76ers_logo.svg" alt="76ers logo" class="logo" />
+        <h1>76ers Pinball Arcade</h1>
+      </div>
+      <div class="controls-info">
+        <p>Move Paddle Left: <strong>ArrowLeft</strong></p>
+        <p>Move Paddle Right: <strong>ArrowRight</strong></p>
+        <p>Launch Ball: <strong>Space</strong> (hold for power)</p>
+      </div>
+    </header>
+
+    <main class="layout-grid">
+      <section class="game-panel">
+        <div class="game-status">
+          <div><label for="playerName">Player</label><input id="playerName" placeholder="Enter name" maxlength="12" value="Sixer" /></div>
+          <div class="status-row"><span>Score</span><strong id="scoreDisplay">0</strong></div>
+          <div class="status-row"><span>Balls</span><strong id="ballsDisplay">3</strong></div>
+          <div class="status-row"><span>Launch Power</span><strong id="launchPower">0%</strong></div>
+          <div class="button-row">
+            <button id="startButton">Start New Game</button>
+            <button id="resetButton">Reset Game</button>
+            <button id="fullscreenButton">Enter Fullscreen</button>
+          </div>
+        </div>
+
+        <div class="canvas-wrap">
+          <canvas id="pinballCanvas" width="600" height="900" aria-label="76ers pinball machine"></canvas>
+        </div>
+      </section>
+
+      <aside class="leaderboard-panel">
+        <div class="tab-nav">
+          <button class="tab-button active" data-tab="leaderboard">Leaderboard</button>
+          <button class="tab-button" data-tab="theme">Theme</button>
+          <button class="tab-button" data-tab="prompts">Prompts</button>
+        </div>
+        <div class="tab-content">
+          <div id="leaderboard" class="tab-pane active">
+            <div class="scoreboard-card">
+              <h2>Leaderboard</h2>
+              <ol id="leaderboardList"></ol>
+            </div>
+          </div>
+          <div id="theme" class="tab-pane">
+            <div class="theme-card">
+              <h2>76ers Theme</h2>
+              <p>Hit bumpers, ramps, and targets to keep the ball alive and climb the top 10.</p>
+              <p>Every ball counts. You get 3 tries before the game ends.</p>
+            </div>
+          </div>
+          <div id="prompts" class="tab-pane">
+            <div class="prompts-card">
+              <h2>Chat Prompts Used</h2>
+              <ul class="prompts-list">
+                <li><strong>Create a 76ers pinball arcade game:</strong> Initial request to build an HTML/CSS/JS themed pinball game with 76ers branding.</li>
+                <li><strong>Add fullscreen and sound:</strong> Added fullscreen button and AudioContext-based sound effects for game events.</li>
+                <li><strong>Use keyboard controls:</strong> Implemented ArrowLeft/ArrowRight for paddle movement and Space to launch the ball.</li>
+                <li><strong>Track score and leaderboard:</strong> Implemented localStorage-based top 10 leaderboard with score persistence.</li>
+                <li><strong>Implement 3-ball gameplay:</strong> Game structure with 3 balls per game, tracking balls remaining and game over state.</li>
+                <li><strong>Add reset button:</strong> Button to clear game state and start fresh without reloading the page.</li>
+                <li><strong>Change ball physics to pong-style:</strong> Modified ball movement to use constant velocity without gravity, bouncing like pong.</li>
+                <li><strong>Make ball slower after contact:</strong> Added 0.95-0.98 velocity damping on paddle and wall collisions for balanced gameplay.</li>
+                <li><strong>Create a tab with chat prompts:</strong> Added tabbed interface documenting all major prompts and descriptions used to build the game.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
